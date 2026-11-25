@@ -10,6 +10,7 @@ A hands-on AI learning roadmap from basics to advanced, built around real projec
 
 - [Why learn this way](#why-learn-this-way)
 - [How to use this roadmap](#how-to-use-this-roadmap)
+- [Learning levels](LEARNING-LEVELS.md)
 - [How to choose a pathway](#how-to-choose-a-pathway)
 - [Roadmap shape](#roadmap-shape)
 - [Overview](#overview)
@@ -41,8 +42,8 @@ The shared core is the same for everyone: Python, tooling, math and data fluency
 
 ## How to use this roadmap
 
-1. Work through **shared fundamentals** (F0–F2) in order. Do not skip the ethics project in F2.
-2. Pick **one** pathway using the guide below. Stay on it long enough to finish its phases and capstone.
+1. Choose your route. Follow [LEARNING-LEVELS.md](LEARNING-LEVELS.md) for a Beginner → Intermediate → Advanced ladder across seven benches (tables, vision, text, time series, recommendation, reinforcement learning, and deployment). Or pick **one** pathway using the guide below.
+2. On a pathway, work through **shared fundamentals** (F0–F2) in order, including the ethics project in F2, then stay on that pathway through its phases and capstone. On the learning-levels ladder, start at Beginner and pass each season’s checkpoint before the next.
 3. For each phase, skim the free resources, then start the **starter** deliverable the same week. Use the resources while you are stuck, not instead of building.
 4. Clear the **exit criteria** before you move on. If you fail a self-check, add a short deliberate-practice loop (one focused drill, then re-test) rather than advancing.
 5. Keep every project in a public or private Git repo with a README, how to run it, and a short “what I learned” section.
@@ -51,6 +52,10 @@ The shared core is the same for everyone: Python, tooling, math and data fluency
 **Compute.** Default to CPU-sized problems, small public datasets, and small open models. Use free hosted notebooks when a GPU helps (vision, small language models, LoRA). If a stretch goal needs paid GPUs or a paid API, treat it as optional and keep the core deliverable runnable for free.
 
 **Dates and editions.** Several excellent courses are still the 2022–2023 recordings even in 2026 (for example [fast.ai Practical Deep Learning for Coders](https://course.fast.ai/) Part 1, and the [Full Stack LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/)). Use them for foundations and judgment; re-implement with current libraries when the tooling has moved on.
+
+## Learning levels
+
+[LEARNING-LEVELS.md](LEARNING-LEVELS.md) is the broad, implementation-first ladder: three seasons (Beginner, Intermediate, Advanced) and seven benches. Each season you download a real dataset or install a real environment and build the milestone yourself. The pathways below are the deep cut on one job.
 
 ## How to choose a pathway
 
