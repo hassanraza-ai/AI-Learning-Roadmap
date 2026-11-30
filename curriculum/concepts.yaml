@@ -1,0 +1,562 @@
+# Concept registry for the AI Learning Roadmap.
+#
+# Every concept a learner can be asked to know gets one entry here. Projects in
+# projects.yaml declare which concepts they force. The checker in
+# scripts/build_index.py fails if a concept is never forced by a project (or by
+# a ladder build, via the `ladder` field).
+#
+# Fields:
+#   id      stable slug, used by projects.yaml and PROGRESS.md
+#   name    human name shown in CONCEPTS.md
+#   group   section in CONCEPTS.md
+#   level   beginner | intermediate | advanced
+#   why     one line: what the learner can do once this is real
+#   ladder  optional {file, anchor}: a LEARNING-LEVELS.md build that forces the
+#           concept when no catalog project does. Keep it honest; do not use it
+#           to hide a missing project.
+
+- id: env-tooling
+  name: Virtual environments and packaging
+  group: Foundations
+  level: beginner
+  why: Create an isolated environment, pin dependencies, and reinstall from a lock or a requirements file.
+
+- id: git-workflow
+  name: Git commits, branches, and remotes
+  group: Foundations
+  level: beginner
+  why: Put work in history, branch safely, and clone a repo somewhere else and run it.
+
+- id: shell-cli
+  name: Shell navigation and pipelines
+  group: Foundations
+  level: beginner
+  why: List, search, redirect, and chain commands without opening a GUI.
+
+- id: linear-algebra
+  name: Vectors, matrices, and projections
+  group: Foundations
+  level: beginner
+  why: Compute a matrix-vector product, a projection, and a norm by hand and in NumPy.
+
+- id: gradients
+  name: Derivatives and gradients
+  group: Foundations
+  level: beginner
+  why: Say what a gradient points at and why a negative gradient step lowers a loss.
+
+- id: probability
+  name: Random variables and distributions
+  group: Foundations
+  level: beginner
+  why: Simulate an outcome, plot the empirical distribution, and explain the spread.
+
+- id: uncertainty
+  name: Expectation, variance, and sampling uncertainty
+  group: Foundations
+  level: beginner
+  why: Attach an interval to an estimate and say what the interval does not cover.
+
+- id: bootstrap
+  name: Bootstrap and resampling
+  group: Foundations
+  level: intermediate
+  why: Build an interval by resampling and show when the shortcut breaks.
+
+- id: tabular-wrangling
+  name: Tabular loading and summarization
+  group: Foundations
+  level: beginner
+  why: Load a CSV, check dtypes and missingness, and print meaningful descriptives.
+
+- id: missing-data
+  name: Missing data handling
+  group: Foundations
+  level: beginner
+  why: Handle nulls from training rows only, and say what dropping or imputing changes.
+
+- id: tidy-data
+  name: Tidy data and reshaping
+  group: Foundations
+  level: beginner
+  why: Reshape wide to long, name keys and units, and spot a broken join.
+
+- id: eda-plots
+  name: Question-driven EDA and plots
+  group: Foundations
+  level: beginner
+  why: Pick two plots that answer a stated question instead of decorating a notebook.
+
+- id: splits
+  name: Train, validation, and test splits
+  group: Classical ML
+  level: beginner
+  why: Freeze a test set, tune on validation, and report the test number once.
+
+- id: cross-validation
+  name: Cross-validation
+  group: Classical ML
+  level: intermediate
+  why: Compare models with folds, and explain why the pipeline must live inside the fold.
+
+- id: leakage
+  name: Target and temporal leakage
+  group: Classical ML
+  level: beginner
+  why: Point to the exact step that saw the future or the label, and show the score gap it caused.
+
+- id: generalization
+  name: Overfitting and underfitting
+  group: Classical ML
+  level: beginner
+  why: Read a train/validation curve and name which side of the gap you are on.
+
+- id: regularization
+  name: Regularization and model capacity
+  group: Classical ML
+  level: intermediate
+  why: Trade training fit for held-out performance with a penalty or a simpler model.
+
+- id: baselines
+  name: Baselines before models
+  group: Classical ML
+  level: beginner
+  why: Beat the majority class or the mean predictor before claiming a model works.
+
+- id: linear-models
+  name: Linear and logistic models
+  group: Classical ML
+  level: beginner
+  why: Fit, read, and defend a linear model's coefficients on a real table.
+
+- id: trees-ensembles
+  name: Trees and ensembles
+  group: Classical ML
+  level: intermediate
+  why: Compare a tree or forest to a linear baseline under the same preprocessing.
+
+- id: metrics
+  name: Metrics that match the decision
+  group: Classical ML
+  level: beginner
+  why: Choose a metric from the cost of being wrong, not from habit.
+
+- id: precision-recall
+  name: Precision, recall, and PR curves
+  group: Classical ML
+  level: intermediate
+  why: Explain the precision/recall tradeoff on an imbalanced class and read a PR curve.
+
+- id: calibration
+  name: Probability calibration
+  group: Classical ML
+  level: advanced
+  why: Show a reliability curve and say whether a predicted 0.8 means 80 percent.
+
+- id: threshold-costs
+  name: Cost-sensitive thresholds
+  group: Classical ML
+  level: advanced
+  why: Pick a threshold from an explicit cost matrix fitted on validation data only.
+
+- id: regression-metrics
+  name: RMSE, MAE, and error scale
+  group: Classical ML
+  level: beginner
+  why: Report a regression error in the units of the target and compare it to the mean baseline.
+
+- id: residual-analysis
+  name: Residual and segment analysis
+  group: Classical ML
+  level: intermediate
+  why: Find where a regressor is wrong from residuals, not from the headline score.
+
+- id: error-analysis
+  name: Error analysis workflow
+  group: Classical ML
+  level: intermediate
+  why: Read 30 real failures, tag them, ship one mitigation, and re-measure.
+
+- id: imbalance
+  name: Class imbalance
+  group: Classical ML
+  level: intermediate
+  why: Recognize when accuracy is flattering and report the minority-class numbers.
+
+- id: feature-engineering
+  name: Feature engineering
+  group: Classical ML
+  level: intermediate
+  why: Invent a feature, justify it, and prove it earns its place under CV.
+
+- id: pipelines
+  name: Preprocessing pipelines
+  group: Classical ML
+  level: beginner
+  why: Put every fitted transform inside one object that travels with the model.
+
+- id: encoding
+  name: Categorical encoding
+  group: Classical ML
+  level: intermediate
+  why: Encode categories without leaking the target and handle unseen categories.
+
+- id: documentation
+  name: Model cards and data notes
+  group: Classical ML
+  level: beginner
+  why: Write intended use, limits, slice metrics, and a refusal in one page.
+
+- id: fairness-slices
+  name: Fairness and subgroup slices
+  group: Classical ML
+  level: intermediate
+  why: Report performance by group, name who is missing, and propose a mitigation or refusal.
+
+- id: backprop
+  name: Backpropagation
+  group: Deep Learning
+  level: intermediate
+  why: Derive and implement the backward pass, then match it to autograd on one batch.
+
+- id: training-dynamics
+  name: Training dynamics and diagnostics
+  group: Deep Learning
+  level: intermediate
+  why: Diagnose a bad loss curve from evidence instead of changing knobs at random.
+
+- id: convolution
+  name: Convolution and pooling
+  group: Deep Learning
+  level: intermediate
+  why: Build a CNN and compare it with a flattened-pixel baseline on the same split.
+
+- id: augmentation
+  name: Data augmentation
+  group: Deep Learning
+  level: intermediate
+  why: Ablate one augmentation and report whether it helped.
+
+- id: transfer-learning
+  name: Transfer learning
+  group: Deep Learning
+  level: intermediate
+  why: Fine-tune a pretrained model and show the gap over training from scratch.
+
+- id: embeddings
+  name: Embeddings
+  group: Deep Learning
+  level: intermediate
+  why: Turn tokens into vectors and explain one retrieval or similarity result.
+
+- id: tokenization
+  name: Tokenization and BPE
+  group: Deep Learning
+  level: advanced
+  why: Show one tokenizer failure mode and why it changes model behaviour.
+
+- id: attention
+  name: Self-attention
+  group: Deep Learning
+  level: advanced
+  why: Trace one attention head on a short input and say what it is mixing.
+
+- id: transformer
+  name: Transformer architecture
+  group: Deep Learning
+  level: advanced
+  why: Train a small transformer and score it against your bag-of-words baseline.
+
+- id: language-modeling
+  name: Language modeling and NLL
+  group: Deep Learning
+  level: advanced
+  why: Train a character or token LM and read its loss and samples honestly.
+
+- id: sequence-models
+  name: Sequence models (RNN to attention)
+  group: Deep Learning
+  level: advanced
+  why: Explain what recurrence did, what it failed at, and what replaced it.
+
+- id: generative-models
+  name: VAEs and GANs
+  group: Deep Learning
+  level: advanced
+  why: Train a generator, save a sample grid, and name what the samples get wrong.
+  ladder:
+    file: LEARNING-LEVELS.md
+    anchor: bench--computer-vision-a-generator
+
+- id: prompting
+  name: Prompt design and versioning
+  group: LLM Applications
+  level: intermediate
+  why: Version a prompt and show a fixed test set improving or refusing to improve.
+
+- id: rag
+  name: Retrieval-augmented generation
+  group: LLM Applications
+  level: advanced
+  why: Retrieve, generate with source IDs, and answer "I do not know" when retrieval misses.
+
+- id: retrieval-metrics
+  name: Retrieval evaluation (hit rate at k)
+  group: LLM Applications
+  level: advanced
+  why: Measure retrieval separately from generation on labeled queries.
+
+- id: evals
+  name: Fixed evaluation sets
+  group: LLM Applications
+  level: intermediate
+  why: Run the same labeled cases after every change and catch a regression before shipping.
+
+- id: model-as-judge
+  name: Model-as-judge calibration
+  group: LLM Applications
+  level: advanced
+  why: Calibrate a judge against your own labels before trusting its score.
+
+- id: tool-use
+  name: Tool and function calling
+  group: LLM Applications
+  level: advanced
+  why: Call one tool with a schema, a step limit, and an allowed-tool list.
+
+- id: agents
+  name: Workflows versus agents
+  group: LLM Applications
+  level: advanced
+  why: Argue from evidence when a fixed workflow beats an agent, and the reverse.
+
+- id: trace-eval
+  name: Trace and process evaluation
+  group: LLM Applications
+  level: advanced
+  why: Grade the transcript for illegal tools, loops, and leaked secrets, not only the answer.
+
+- id: lora
+  name: LoRA and parameter-efficient fine-tuning
+  group: LLM Applications
+  level: advanced
+  why: Fine-tune a small open model and beat the prompted baseline on the same eval.
+
+- id: dataset-card
+  name: Dataset and adapter cards
+  group: LLM Applications
+  level: advanced
+  why: Record source, license, filtering, and misuse risk for the data you trained on.
+
+- id: packaging
+  name: Installable packages
+  group: Production
+  level: intermediate
+  why: Install the project into a clean environment with one documented command.
+
+- id: ci
+  name: Continuous integration
+  group: Production
+  level: intermediate
+  why: Make a pull request fail when tests, lint, or an eval regress.
+
+- id: artifact-versioning
+  name: Data and model versioning
+  group: Production
+  level: intermediate
+  why: Say which data and which bytes produced a reported number.
+
+- id: api-validation
+  name: API contracts and schema validation
+  group: Production
+  level: intermediate
+  why: Return a clear error for a malformed request and test that it stays that way.
+
+- id: containers
+  name: Containerized inference
+  group: Production
+  level: intermediate
+  why: Build and run the app from a Dockerfile on a clean machine.
+
+- id: batch-online
+  name: Batch versus online inference
+  group: Production
+  level: intermediate
+  why: Show output parity between the batch job and the API on the same rows.
+
+- id: slo
+  name: SLOs, latency, and error budgets
+  group: Production
+  level: intermediate
+  why: Write a latency and error target and load-test locally against it.
+
+- id: prediction-logging
+  name: Prediction logging and dashboards
+  group: Production
+  level: intermediate
+  why: Log inputs and outputs, then summarize volume, latency, and score drift.
+
+- id: drift
+  name: Data and concept drift
+  group: Production
+  level: advanced
+  why: Detect injected drift on a feature or score and state the false-alarm risk.
+
+- id: rollback
+  name: Retrain and rollback policy
+  group: Production
+  level: advanced
+  why: Pin a previous artifact and restore it in a practiced motion.
+
+- id: prompt-registry
+  name: Prompt registry and regression evals
+  group: Production
+  level: advanced
+  why: Keep prompts in versioned files and fail CI when an eval gets worse.
+
+- id: cost-latency
+  name: Cost, latency, and caching
+  group: Production
+  level: advanced
+  why: Measure tokens, time, and cache effects, then recommend a default.
+
+- id: threat-model
+  name: Threat modeling and prompt injection
+  group: Production
+  level: advanced
+  why: Map OWASP risks to your app and test one injection path.
+
+- id: inference
+  name: Estimation and confidence intervals
+  group: Statistics & Decisions
+  level: intermediate
+  why: Separate an estimate from its uncertainty and say what would change your mind.
+
+- id: multiple-comparisons
+  name: Multiple comparisons
+  group: Statistics & Decisions
+  level: intermediate
+  why: Show how "significant" findings appear under a null and correct or confirm them.
+
+- id: ab-testing
+  name: A/B test design and analysis
+  group: Statistics & Decisions
+  level: intermediate
+  why: Pick a unit, a primary metric, and a guardrail, then read the result honestly.
+
+- id: causal
+  name: Confounding and causal caution
+  group: Statistics & Decisions
+  level: advanced
+  why: Separate a causal claim from a causal hope and show how a confounder changes the story.
+
+- id: segmentation
+  name: Segmentation and stability
+  group: Statistics & Decisions
+  level: intermediate
+  why: Name segments in human language and check they still exist later in time.
+
+- id: interpretability
+  name: Interpretable models and explanations
+  group: Statistics & Decisions
+  level: intermediate
+  why: Read a coefficient or split, and say where the interpretation lies.
+
+- id: decision-memo
+  name: Decision writing
+  group: Statistics & Decisions
+  level: intermediate
+  why: Recommend ship, iterate, or kill with evidence, risks, and a falsifier.
+
+- id: paper-reading
+  name: Paper reading
+  group: Research
+  level: advanced
+  why: Reconstruct a paper's claim, method, and evidence in your own words.
+
+- id: reproduction
+  name: Minimal reproduction
+  group: Research
+  level: advanced
+  why: Rerun one figure or algorithm at your scale and state the scope line.
+
+- id: ablations
+  name: Ablation studies
+  group: Research
+  level: advanced
+  why: Change one factor at a time and report the effect with variation.
+
+- id: seeds-error-bars
+  name: Seeds, error bars, and reproducibility
+  group: Research
+  level: advanced
+  why: Report a mean over seeds with a spread, not a single lucky run.
+
+- id: scaling
+  name: Scaling at small scale
+  group: Research
+  level: advanced
+  why: Plot loss against compute or tokens and label it a toy trend.
+
+- id: profiling
+  name: Profiling and throughput
+  group: Research
+  level: advanced
+  why: Find the bottleneck, measure one speedup, and report before and after.
+
+- id: preregistration
+  name: Pre-registration
+  group: Research
+  level: advanced
+  why: Write the question and stop rule before looking at the full grid.
+
+- id: writing
+  name: Technical writing and limitations
+  group: Research
+  level: intermediate
+  why: Write related work, method, results, limits, and ethics so a stranger can check you.
+
+- id: time-series-validation
+  name: Time-ordered validation
+  group: Ladder builds
+  level: intermediate
+  why: Cut the test period in time and never shuffle across it.
+  ladder:
+    file: LEARNING-LEVELS.md
+    anchor: bench--time-series
+
+- id: forecasting-baselines
+  name: Forecast baselines (persistence and seasonality)
+  group: Ladder builds
+  level: intermediate
+  why: Beat last hour and same hour yesterday before fitting a learned model.
+  ladder:
+    file: LEARNING-LEVELS.md
+    anchor: bench--time-series
+
+- id: recsys
+  name: Recommendation baselines and factorization
+  group: Ladder builds
+  level: advanced
+  why: Beat a global or popularity mean, then beat it with a model you wrote.
+  ladder:
+    file: LEARNING-LEVELS.md
+    anchor: bench--recommendation
+
+- id: ranking-metrics
+  name: Ranking versus rating metrics
+  group: Ladder builds
+  level: advanced
+  why: Say what RMSE does not tell you about a ranked list, and measure one ranking check.
+  ladder:
+    file: LEARNING-LEVELS.md
+    anchor: bench--recommendation
+
+- id: rl-policy
+  name: Reinforcement learning policies
+  group: Ladder builds
+  level: advanced
+  why: Beat a random agent on mean return over seeds, and only then call it solved.
+  ladder:
+    file: LEARNING-LEVELS.md
+    anchor: bench--reinforcement-learning-a-learned-policy

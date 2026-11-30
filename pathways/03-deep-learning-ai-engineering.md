@@ -190,7 +190,7 @@ Prefer free local open models or officially free playground/API tiers. If a host
 
 Document data rights at every stage (images, text, fine-tune sets). Evaluate factuality and harmful outputs, not only loss. Limit agent tools. Do not scrape or ship private data. Read OWASP before you expose an LLM to untrusted users.
 
-## Capstone C3 — A evaluated LLM or deep-learning application
+## Capstone C3 — An evaluated LLM or deep-learning application
 
 Pick one story and go deep: a vision system with a model card, a small GPT plus a write-up, or (recommended in 2026) a RAG or tool-using app with a real eval harness and a safety/limitations section. Prefer free local or free-tier models.
 

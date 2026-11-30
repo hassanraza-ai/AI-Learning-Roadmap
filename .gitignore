@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.yaml.tmp
+game/JOURNAL.md
+.DS_Store

@@ -2,6 +2,8 @@
 
 This catalog lists every project in the roadmap. Each project has a **starter**, **core**, and **stretch** deliverable, defined in the linked section. You are not expected to complete all **80** projects.
 
+**Playing the Machine Learning Engineering campaign?** It uses S01–S09, M01–M12, and C1 only. Start at [ML-CAMPAIGN.md](ML-CAMPAIGN.md); the concept lookup is [CONCEPTS.md](CONCEPTS.md) and the generated tracker is [PROGRESS.md](PROGRESS.md).
+
 **Intended path:** the 9 shared projects (S01–S09) + one pathway (12 or 18 projects) + that pathway’s capstone (C1–C5). That is **22** or **28** projects.
 
 Back to the [README](README.md).
@@ -100,7 +102,7 @@ Back to the [README](README.md).
 | 75 | R12 | Public report and code | [AI Research P5.4](pathways/05-ai-research.md#p54--open-research-practice) |
 | 76 | C1 | Capstone: an evaluated ML service | [ML Engineering capstone](pathways/01-machine-learning-engineering.md#capstone-c1--an-evaluated-ml-service) |
 | 77 | C2 | Capstone: a decision-quality analysis | [Data Science capstone](pathways/02-data-science-and-analytics.md#capstone-c2--a-decision-quality-analysis) |
-| 78 | C3 | Capstone: an evaluated LLM or deep-learning application | [DL / AI Eng capstone](pathways/03-deep-learning-ai-engineering.md#capstone-c3--a-evaluated-llm-or-deep-learning-application) |
+| 78 | C3 | Capstone: an evaluated LLM or deep-learning application | [DL / AI Eng capstone](pathways/03-deep-learning-ai-engineering.md#capstone-c3--an-evaluated-llm-or-deep-learning-application) |
 | 79 | C4 | Capstone: a monitored, tested deployment | [MLOps capstone](pathways/04-mlops-and-deployment.md#capstone-c4--a-monitored-tested-deployment) |
 | 80 | C5 | Capstone: a small, honest research contribution | [AI Research capstone](pathways/05-ai-research.md#capstone-c5--a-small-honest-research-contribution) |
 

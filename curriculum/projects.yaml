@@ -1,0 +1,653 @@
+# Project registry for the AI Learning Roadmap.
+#
+# Every catalog project (S01-S09, M01-M12, D01-D12, A01-A18, O01-O12, R01-R12,
+# C1-C5) gets one entry. Each entry adds the two things the prose tables do not:
+# a shortcut ban (what the learner may not import or hand-wave) and a pass/fail
+# proof gate (the artifact that cannot exist if the concept was skipped).
+#
+# scripts/build_index.py validates that:
+#   - ids match PROJECTS.md exactly
+#   - every concept id exists in concepts.yaml
+#   - every concept is forced by at least one project (or has a ladder build)
+#   - every file#anchor resolves to a real heading
+# It then regenerates CONCEPTS.md and PROGRESS.md.
+
+- id: S01
+  title: Dev environment and first repo
+  file: README.md
+  anchor: f0--setup-and-tooling
+  concepts: [env-tooling, git-workflow]
+  shortcut: No copy-pasted global installs; the README must work from a fresh virtual environment.
+  proof: Clone into a new directory, run the README steps, and the hello script prints the Python version from a pinned requirements file.
+
+- id: S02
+  title: Shell and notebook lab
+  file: README.md
+  anchor: f0--setup-and-tooling
+  concepts: [shell-cli, tabular-wrangling, eda-plots]
+  shortcut: No GUI-only steps; every listed operation has a command you can paste.
+  proof: A shell transcript and the notebook reproduce the same row count and one saved figure.
+
+- id: S03
+  title: Reproducible analysis template
+  file: README.md
+  anchor: f0--setup-and-tooling
+  concepts: [env-tooling, git-workflow]
+  shortcut: No global installs and no absolute paths in committed files.
+  proof: One command installs dependencies and runs the demo or tests in a clean checkout.
+
+- id: S04
+  title: Linear algebra in NumPy
+  file: README.md
+  anchor: f1--math-and-data-foundations
+  concepts: [linear-algebra, gradients]
+  shortcut: NumPy only for the core; no `np.linalg.solve` and no autograd on the first pass.
+  proof: Hand-computed values match the code for one matrix-vector product and one projection.
+
+- id: S05
+  title: Probability simulation lab
+  file: README.md
+  anchor: f1--math-and-data-foundations
+  concepts: [probability, uncertainty, bootstrap]
+  shortcut: No stats library for the core interval; resample the data yourself.
+  proof: A coverage simulation where the 95 percent interval contains the true mean in roughly 95 percent of repeats.
+
+- id: S06
+  title: Tabular wrangling and EDA
+  file: README.md
+  anchor: f1--math-and-data-foundations
+  concepts: [tabular-wrangling, missing-data, tidy-data, eda-plots]
+  shortcut: No dropping rows before you have counted them.
+  proof: The cleaning function reruns on a fixture, and two plots answer the stated question.
+
+- id: S07
+  title: Classification pipeline
+  file: README.md
+  anchor: f2--classical-ml-and-ethics
+  concepts: [pipelines, splits, cross-validation, leakage, baselines, metrics]
+  shortcut: No preprocessing fitted outside the pipeline, and no tuning against the test split.
+  proof: Dummy baseline and model score on a held-out split, plus the leaky-versus-clean CV gap.
+
+- id: S08
+  title: Regression with error analysis
+  file: README.md
+  anchor: f2--classical-ml-and-ethics
+  concepts: [regression-metrics, residual-analysis, baselines]
+  shortcut: No RMSE reported alone; the mean-predictor baseline goes first.
+  proof: Residual plots and segment errors, with the baseline MAE next to the model MAE.
+
+- id: S09
+  title: Ethics and documentation audit
+  file: README.md
+  anchor: f2--classical-ml-and-ethics
+  concepts: [documentation, fairness-slices, leakage]
+  shortcut: No claim without a slice table or a named limitation.
+  proof: One-page model card with intended use, a slice table, and at least one refusal.
+
+- id: M01
+  title: Leak-proof tabular pipeline
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p11--feature-engineering-and-leak-proof-pipelines
+  concepts: [pipelines, leakage, encoding, missing-data]
+  shortcut: ColumnTransformer and imputer live inside the pipeline only.
+  proof: Leaky and clean CV scores shown side by side, with the gap explained.
+
+- id: M02
+  title: Custom features and model bake-off
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p11--feature-engineering-and-leak-proof-pipelines
+  concepts: [feature-engineering, cross-validation, trees-ensembles, regularization]
+  shortcut: Both model families get the same preprocessing, and neither sees the test split.
+  proof: Bake-off table under identical folds, plus one feature's marginal contribution.
+
+- id: M03
+  title: Data quality and slice report
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p11--feature-engineering-and-leak-proof-pipelines
+  concepts: [missing-data, fairness-slices, documentation]
+  shortcut: No silent row drops; every exclusion is counted.
+  proof: Slice table where the worst slice is named, with one sentence you would send a product manager.
+
+- id: M04
+  title: Cost-sensitive classifier
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p12--evaluation-uncertainty-and-costly-mistakes
+  concepts: [threshold-costs, calibration, precision-recall, imbalance]
+  shortcut: Threshold chosen on validation only; no accuracy headline.
+  proof: Cost matrix, chosen threshold, reliability curve, and minority-class PR numbers.
+
+- id: M05
+  title: Time-aware validation
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p12--evaluation-uncertainty-and-costly-mistakes
+  concepts: [time-series-validation, splits]
+  shortcut: No shuffling across the time cut.
+  proof: Random-split and walk-forward scores in one table, with which number you would ship.
+
+- id: M06
+  title: Error-analysis playbook
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p12--evaluation-uncertainty-and-costly-mistakes
+  concepts: [error-analysis, metrics]
+  shortcut: No mitigation before 30 failures have been read and tagged.
+  proof: Tagged error taxonomy, one mitigation, and the re-measured delta.
+
+- id: M07
+  title: Experiment log from scratch
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p13--training-systems-and-experiment-hygiene
+  concepts: [artifact-versioning, seeds-error-bars]
+  shortcut: No notebook-only runs; if it is not in the config, it did not happen.
+  proof: The same seed run twice gives the same metric, and the log row includes the git hash.
+
+- id: M08
+  title: Budgeted hyperparameter search
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p13--training-systems-and-experiment-hygiene
+  concepts: [cross-validation, generalization]
+  shortcut: The budget is enforced in the script, not in your head.
+  proof: Search space, budget, winner, and a written warning about overfitting validation.
+
+- id: M09
+  title: Checkpoints and resume
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p13--training-systems-and-experiment-hygiene
+  concepts: [artifact-versioning, seeds-error-bars]
+  shortcut: No retraining from scratch when the task says resume.
+  proof: Kill and resume produces the same final metric as an uninterrupted run.
+
+- id: M10
+  title: Model API
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p14--shipping-a-modest-ml-service
+  concepts: [api-validation, batch-online]
+  shortcut: No hard-coded prediction in the core; load the saved model.
+  proof: Valid payload returns 200, malformed payload returns 422, and both are asserted in tests.
+
+- id: M11
+  title: Batch vs. online
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p14--shipping-a-modest-ml-service
+  concepts: [batch-online, api-validation]
+  shortcut: The same model artifact serves both paths.
+  proof: Row-by-row parity between the batch CSV output and the API responses.
+
+- id: M12
+  title: Prediction logging and drift stubs
+  file: pathways/01-machine-learning-engineering.md
+  anchor: p14--shipping-a-modest-ml-service
+  concepts: [prediction-logging, drift, rollback]
+  shortcut: No dashboard before JSONL logs exist.
+  proof: JSONL log, a summary notebook, a written drift response, and a pinned rollback step.
+
+- id: D01
+  title: Question-driven deep dive
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p21--exploratory-analysis-and-storytelling
+  concepts: [eda-plots, tidy-data, decision-memo]
+  shortcut: No plot without the question it answers.
+  proof: One question, provenance, cleaning steps, two plots, and stated caveats.
+
+- id: D02
+  title: Tidy data and a style guide
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p21--exploratory-analysis-and-storytelling
+  concepts: [tidy-data, missing-data]
+  shortcut: No manual find-and-replace in the final table.
+  proof: The reshape script reruns, and a broken-join test fails on a bad key.
+
+- id: D03
+  title: Stakeholder one-pager
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p21--exploratory-analysis-and-storytelling
+  concepts: [decision-memo, writing]
+  shortcut: No finding without its confidence.
+  proof: One page a stakeholder can act on without you narrating it.
+
+- id: D04
+  title: Pre-registered comparison
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p22--statistical-inference
+  concepts: [inference, preregistration]
+  shortcut: The hypothesis and metric are committed before the outcome is opened.
+  proof: The plan commit timestamp precedes the results commit; interval and test are interpreted in plain language.
+
+- id: D05
+  title: Bootstrap and simulation
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p22--statistical-inference
+  concepts: [bootstrap, uncertainty, inference]
+  shortcut: No library confidence interval for the core; resample.
+  proof: A coverage table showing where the procedure is well calibrated and where it breaks.
+
+- id: D06
+  title: Multiple-testing caution
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p22--statistical-inference
+  concepts: [multiple-comparisons, inference]
+  shortcut: No uncorrected p-value parade.
+  proof: A null simulation showing false positives, plus a correction or holdout confirmation.
+
+- id: D07
+  title: A/B design and analysis
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p23--experimentation-and-causal-thinking
+  concepts: [ab-testing, inference, multiple-comparisons]
+  shortcut: Primary metric, guardrail, and unit are fixed before analysis.
+  proof: Effect size with uncertainty and a ship, iterate, or kill call.
+
+- id: D08
+  title: Confounding case study
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p23--experimentation-and-causal-thinking
+  concepts: [causal, interpretability]
+  shortcut: No causal verb without an assumption list.
+  proof: The confounder shown, a stratified estimate, and a DAG-style sketch.
+
+- id: D09
+  title: Decision memo
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p23--experimentation-and-causal-thinking
+  concepts: [decision-memo, writing]
+  shortcut: No ethics risks in a footnote.
+  proof: Memo with options, evidence, ethics risks, and a pre-mortem.
+
+- id: D10
+  title: Interpretable model for a decision
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p24--applied-ml-for-insight-not-just-accuracy
+  concepts: [interpretability, linear-models]
+  shortcut: No black box unless it earns the complexity against a readable baseline.
+  proof: Coefficients or splits explained, including where the interpretation can lie.
+
+- id: D11
+  title: Segmentation with caveats
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p24--applied-ml-for-insight-not-just-accuracy
+  concepts: [segmentation, generalization]
+  shortcut: No segment names before a stability check.
+  proof: Segment table, holdout stability, and the risks of acting on the labels.
+
+- id: D12
+  title: Fairness and representation audit
+  file: pathways/02-data-science-and-analytics.md
+  anchor: p24--applied-ml-for-insight-not-just-accuracy
+  concepts: [fairness-slices, documentation]
+  shortcut: No "not applicable" without saying who is missing from the data.
+  proof: Slice findings, a proxy check, a mitigation or refusal, and a datasheet.
+
+- id: A01
+  title: Tiny autograd
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p31--neural-nets-and-pytorch
+  concepts: [backprop, gradients]
+  shortcut: No autograd library for the core.
+  proof: Gradients match PyTorch on the same expression within a stated tolerance.
+
+- id: A02
+  title: MLP in PyTorch
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p31--neural-nets-and-pytorch
+  concepts: [training-dynamics, generalization]
+  shortcut: No high-level Trainer for the first training loop.
+  proof: Learning curves against a logistic baseline, with an under- or overfitting verdict.
+
+- id: A03
+  title: Training-dynamics debugger
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p31--neural-nets-and-pytorch
+  concepts: [training-dynamics, generalization]
+  shortcut: Break it on purpose before you fix it.
+  proof: Bad init or huge learning rate, the diagnostic that catches it, and the recovery.
+
+- id: A04
+  title: Small CNN from scratch
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p32--computer-vision-cnns
+  concepts: [convolution, augmentation, metrics]
+  shortcut: No pretrained weights.
+  proof: The CNN beats a flattened-pixel baseline on the same test split, with wall clock reported.
+
+- id: A05
+  title: Transfer-learning classifier
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p32--computer-vision-cnns
+  concepts: [transfer-learning, error-analysis, augmentation]
+  shortcut: Freeze the backbone first, then unfreeze deliberately.
+  proof: Fine-tune versus from-scratch table on the same split, plus a failure gallery.
+
+- id: A06
+  title: Vision model card
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p32--computer-vision-cnns
+  concepts: [documentation, fairness-slices]
+  shortcut: No card without a license and a consent note.
+  proof: Model card with intended use, a failure gallery, a bias or consent note, and one refusal.
+
+- id: A07
+  title: Character-level LM
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p33--sequence-models-and-transformers
+  concepts: [language-modeling, sequence-models, tokenization]
+  shortcut: No pretrained LM for the core.
+  proof: A reproducible test loss and samples from your own training loop.
+
+- id: A08
+  title: A small GPT
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p33--sequence-models-and-transformers
+  concepts: [transformer, attention, language-modeling]
+  shortcut: No `nn.Transformer` for the core; write the blocks.
+  proof: Trains in minutes to hours, samples, and reports one context or head ablation.
+
+- id: A09
+  title: Attention and tokenizer lab
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p33--sequence-models-and-transformers
+  concepts: [attention, tokenization, embeddings]
+  shortcut: No tokenizer call without printing the tokens.
+  proof: An attention visualization plus one tokenizer failure written up with its consequence.
+
+- id: A10
+  title: Prompted app with a test set
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p34--llm-applications-prompting-rag-and-evals
+  concepts: [prompting, evals]
+  shortcut: A prompt change only counts against the fixed set.
+  proof: Versioned prompt and at least 20 labeled cases rerun after the change.
+
+- id: A11
+  title: RAG over a doc set
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p34--llm-applications-prompting-rag-and-evals
+  concepts: [rag, retrieval-metrics, embeddings]
+  shortcut: No generation score without a separate retrieval score.
+  proof: hit-rate@k on labeled queries, and answers carry source IDs or say they do not know.
+
+- id: A12
+  title: Eval harness
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p34--llm-applications-prompting-rag-and-evals
+  concepts: [evals, model-as-judge, cost-latency]
+  shortcut: No judge score without agreement against your own labels.
+  proof: Rule checks, a human review sample, judge agreement, and per-request cost and time.
+
+- id: A13
+  title: Tool-using loop
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p35--tool-use-and-agents
+  concepts: [tool-use, agents, trace-eval]
+  shortcut: Hard step limit and allowed-tool list in code, not in the prompt alone.
+  proof: Logged tool calls, a step cap that fires, and one illegal-tool case.
+
+- id: A14
+  title: Workflow vs. agent
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p35--tool-use-and-agents
+  concepts: [agents, cost-latency, trace-eval]
+  shortcut: Same task set for the workflow and the agent.
+  proof: Success, steps, cost, and failure modes compared, plus a written when-not-to-use.
+
+- id: A15
+  title: Trace eval
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p35--tool-use-and-agents
+  concepts: [trace-eval, evals]
+  shortcut: No answer-only grading.
+  proof: Process checks for an illegal tool, a loop, and a secret leak, run before shipping.
+
+- id: A16
+  title: LoRA on a small model
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p36--fine-tuning-and-efficient-training
+  concepts: [lora, dataset-card]
+  shortcut: No full fine-tune; LoRA or QLoRA only.
+  proof: Dataset card with source, license, and filtering, plus a seeded training script.
+
+- id: A17
+  title: Before/after eval
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p36--fine-tuning-and-efficient-training
+  concepts: [evals, lora]
+  shortcut: Base, prompted base, and LoRA measured on the same set.
+  proof: Table with wins and regressions on the same frozen cases.
+
+- id: A18
+  title: Adapter card
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: p36--fine-tuning-and-efficient-training
+  concepts: [dataset-card, documentation, threat-model]
+  shortcut: No release without a misuse boundary.
+  proof: Adapter card with provenance, eval, known failures, and what you refuse to release.
+
+- id: O01
+  title: Installable package
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p41--packaging-testing-and-ci
+  concepts: [packaging]
+  shortcut: No `sys.path` hacks.
+  proof: Run `pip install .` in a clean virtual environment, then import the helper and pass the tests.
+
+- id: O02
+  title: CI on a free tier
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p41--packaging-testing-and-ci
+  concepts: [ci, packaging]
+  shortcut: No CI that only runs on your machine.
+  proof: A pull request with a failing test turns red, and a fork can run the same workflow.
+
+- id: O03
+  title: Data and model versioning
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p41--packaging-testing-and-ci
+  concepts: [artifact-versioning, seeds-error-bars]
+  shortcut: No untracked model bytes.
+  proof: A SHA-256 trail from training file to artifact, and a test that fails when the hash changes.
+
+- id: O04
+  title: Containerized inference app
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p42--serving-and-interfaces
+  concepts: [containers, api-validation]
+  shortcut: No secrets in image layers.
+  proof: Run `docker build` and `docker run`, then the same schema tests pass against the container.
+
+- id: O05
+  title: Batch prediction job
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p42--serving-and-interfaces
+  concepts: [batch-online, api-validation]
+  shortcut: A schema failure exits non-zero instead of skipping rows.
+  proof: A bad CSV exits non-zero, and a good CSV matches the API path row by row.
+
+- id: O06
+  title: Smoke test and SLO draft
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p42--serving-and-interfaces
+  concepts: [slo, containers]
+  shortcut: No load test against a system you do not own.
+  proof: Health and predict smoke tests, plus a written latency and error budget.
+
+- id: O07
+  title: Offline/online metric dashboard
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p43--monitoring-drift-and-continual-learning
+  concepts: [prediction-logging, metrics]
+  shortcut: No dashboard without stored logs behind it.
+  proof: JSONL or SQLite logs and a summary of volume, latency, errors, and the task metric.
+
+- id: O08
+  title: Drift detection
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p43--monitoring-drift-and-continual-learning
+  concepts: [drift, prediction-logging]
+  shortcut: No drift alert without a training baseline distribution.
+  proof: Injected drift fires the detector, and the false-alarm risk is discussed.
+
+- id: O09
+  title: Retrain and rollback policy
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p43--monitoring-drift-and-continual-learning
+  concepts: [rollback, drift]
+  shortcut: Rollback must be executed once, not only described.
+  proof: A pinned artifact is restored, and a dry-run retrain runs on a newer slice.
+
+- id: O10
+  title: Prompt registry and regression evals
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p44--llmops-cost-and-security
+  concepts: [prompt-registry, evals, ci]
+  shortcut: Prompts live in versioned files, not chat history.
+  proof: A worse prompt fails CI, and the previous version passes.
+
+- id: O11
+  title: Cost and latency study
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p44--llmops-cost-and-security
+  concepts: [cost-latency, evals]
+  shortcut: No guessed cost; log tokens and wall time.
+  proof: A cache, context-length, and model-size table, plus a recommended default.
+
+- id: O12
+  title: Threat model
+  file: pathways/04-mlops-and-deployment.md
+  anchor: p44--llmops-cost-and-security
+  concepts: [threat-model, agents]
+  shortcut: No "we trust the model" row in the threat model.
+  proof: Five OWASP risks mapped to your app with mitigations, plus one prompt-injection test.
+
+- id: R01
+  title: Annotated paper walkthrough
+  file: pathways/05-ai-research.md
+  anchor: p51--paper-literacy-and-first-reproduction
+  concepts: [paper-reading, writing]
+  shortcut: No summary from a blog; open the paper.
+  proof: Problem, method, equations in your words, claims, and what would falsify them.
+
+- id: R02
+  title: Minimal reproduction
+  file: pathways/05-ai-research.md
+  anchor: p51--paper-literacy-and-first-reproduction
+  concepts: [reproduction, seeds-error-bars]
+  shortcut: No "reproduced" claim without a command that reruns it.
+  proof: Reruns on free compute and states whether you reproduced the algorithm or the original scale.
+
+- id: R03
+  title: Related-work map
+  file: pathways/05-ai-research.md
+  anchor: p51--paper-literacy-and-first-reproduction
+  concepts: [paper-reading, writing]
+  shortcut: No citation you did not open.
+  proof: 8 to 12 items mapped, with settled-versus-hype notes and ethics or dual-use notes.
+
+- id: R04
+  title: Clean baseline
+  file: pathways/05-ai-research.md
+  anchor: p52--from-tutorial-code-to-research-code
+  concepts: [baselines, reproduction, seeds-error-bars]
+  shortcut: No baseline copied without understanding every line.
+  proof: Your repo matches or documents the gap to a small-scale published number.
+
+- id: R05
+  title: Ablation study
+  file: pathways/05-ai-research.md
+  anchor: p52--from-tutorial-code-to-research-code
+  concepts: [ablations, seeds-error-bars, preregistration]
+  shortcut: The analysis plan is committed before the full grid.
+  proof: Three seeds, a table with variation, and a what-I-would-not-conclude line.
+
+- id: R06
+  title: Negative-result write-up
+  file: pathways/05-ai-research.md
+  anchor: p52--from-tutorial-code-to-research-code
+  concepts: [writing, ablations]
+  shortcut: Failed runs stay in the report.
+  proof: The report includes the failed runs and what they changed.
+
+- id: R07
+  title: Tiny scaling law
+  file: pathways/05-ai-research.md
+  anchor: p53--training-at-the-edge-of-your-compute
+  concepts: [scaling, ablations]
+  shortcut: No frontier-scale claim from a toy run.
+  proof: A loss-versus-compute or loss-versus-tokens plot labelled as a toy trend.
+
+- id: R08
+  title: Faster training loop
+  file: pathways/05-ai-research.md
+  anchor: p53--training-at-the-edge-of-your-compute
+  concepts: [profiling, scaling]
+  shortcut: Measure before optimizing.
+  proof: Before and after throughput with the bottleneck named.
+
+- id: R09
+  title: Public training log
+  file: pathways/05-ai-research.md
+  anchor: p53--training-at-the-edge-of-your-compute
+  concepts: [seeds-error-bars, writing, artifact-versioning]
+  shortcut: No hand-edited plots.
+  proof: A public log with config, hash, hardware, and time, plus a scripted plot gallery.
+
+- id: R10
+  title: Subfield review
+  file: pathways/05-ai-research.md
+  anchor: p54--open-research-practice
+  concepts: [paper-reading, writing]
+  shortcut: Narrow topic, official papers first.
+  proof: A 4 to 8 page review with a touchable open-questions section.
+
+- id: R11
+  title: Pre-registered mini-experiment
+  file: pathways/05-ai-research.md
+  anchor: p54--open-research-practice
+  concepts: [preregistration, ablations]
+  shortcut: The stop rule is dated before the final runs.
+  proof: The plan timestamp precedes results, and exploratory extras are labelled post hoc.
+
+- id: R12
+  title: Public report and code
+  file: pathways/05-ai-research.md
+  anchor: p54--open-research-practice
+  concepts: [writing, reproduction, documentation]
+  shortcut: No release without limitations and ethics.
+  proof: A repo and report a supervisor would not immediately reject.
+
+- id: C1
+  title: "Capstone C1: An evaluated ML service"
+  file: pathways/01-machine-learning-engineering.md
+  anchor: capstone-c1--an-evaluated-ml-service
+  concepts: [pipelines, leakage, fairness-slices, api-validation, documentation]
+  shortcut: The core path runs on a CPU or free tier.
+  proof: Training and inference rerun from the README, the model card has slices, and the API tests pass.
+
+- id: C2
+  title: "Capstone C2: A decision-quality analysis"
+  file: pathways/02-data-science-and-analytics.md
+  anchor: capstone-c2--a-decision-quality-analysis
+  concepts: [inference, decision-memo, fairness-slices, writing]
+  shortcut: No causal language without assumptions.
+  proof: A brief a stakeholder can use unaided, reruns from the README, and has an ethics section.
+
+- id: C3
+  title: "Capstone C3: An evaluated LLM or deep-learning application"
+  file: pathways/03-deep-learning-ai-engineering.md
+  anchor: capstone-c3--an-evaluated-llm-or-deep-learning-application
+  concepts: [evals, rag, tool-use, threat-model, documentation]
+  shortcut: A free local or free-tier model on the core path.
+  proof: Baseline versus system table on a fixed set, a trace or error gallery, and an ethics and security note.
+
+- id: C4
+  title: "Capstone C4: A monitored, tested deployment"
+  file: pathways/04-mlops-and-deployment.md
+  anchor: capstone-c4--a-monitored-tested-deployment
+  concepts: [ci, containers, drift, rollback, threat-model]
+  shortcut: Runs locally or on a free tier.
+  proof: CI green, the container runs, a drift dashboard exists, rollback was executed, and the threat model is written.
+
+- id: C5
+  title: "Capstone C5: A small, honest research contribution"
+  file: pathways/05-ai-research.md
+  anchor: capstone-c5--a-small-honest-research-contribution
+  concepts: [reproduction, ablations, writing, preregistration]
+  shortcut: No novelty claim beyond the scale actually run.
+  proof: The main table reruns, or the hardware gap is documented with a smaller surrogate.

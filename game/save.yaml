@@ -1,0 +1,15 @@
+version: 1
+player:
+  name: Hassan
+  path: Machine Learning Engineering
+  started: '2026-11-30'
+quests: {}
+bosses: {}
+badges: []
+streak:
+  current: 0
+  best: 0
+  last_day: null
+hours: 0.0
+xp: 0
+log: []

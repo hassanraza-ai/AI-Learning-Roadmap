@@ -11,6 +11,7 @@ A hands-on AI learning roadmap from basics to advanced, built around real projec
 - [Why learn this way](#why-learn-this-way)
 - [How to use this roadmap](#how-to-use-this-roadmap)
 - [Learning levels](LEARNING-LEVELS.md)
+- [Play the ML Engineering campaign](#play-the-ml-engineering-campaign)
 - [How to choose a pathway](#how-to-choose-a-pathway)
 - [Roadmap shape](#roadmap-shape)
 - [Overview](#overview)
@@ -42,7 +43,7 @@ The shared core is the same for everyone: Python, tooling, math and data fluency
 
 ## How to use this roadmap
 
-1. Choose your route. Follow [LEARNING-LEVELS.md](LEARNING-LEVELS.md) for a Beginner → Intermediate → Advanced ladder across seven benches (tables, vision, text, time series, recommendation, reinforcement learning, and deployment). Or pick **one** pathway using the guide below.
+1. Choose your route. Follow [LEARNING-LEVELS.md](LEARNING-LEVELS.md) for a Beginner → Intermediate → Advanced ladder across seven benches (tables, vision, text, time series, recommendation, reinforcement learning, and deployment). Or pick **one** pathway using the guide below. **Machine Learning Engineering?** Play [the campaign](ML-CAMPAIGN.md) instead of reading the path end to end.
 2. On a pathway, work through **shared fundamentals** (F0–F2) in order, including the ethics project in F2, then stay on that pathway through its phases and capstone. On the learning-levels ladder, start at Beginner and pass each season’s checkpoint before the next.
 3. For each phase, skim the free resources, then start the **starter** deliverable the same week. Use the resources while you are stuck, not instead of building.
 4. Clear the **exit criteria** before you move on. If you fail a self-check, add a short deliberate-practice loop (one focused drill, then re-test) rather than advancing.
@@ -56,6 +57,23 @@ The shared core is the same for everyone: Python, tooling, math and data fluency
 ## Learning levels
 
 [LEARNING-LEVELS.md](LEARNING-LEVELS.md) is the broad, implementation-first ladder: three seasons (Beginner, Intermediate, Advanced) and seven benches. Each season you download a real dataset or install a real environment and build the milestone yourself. The pathways below are the deep cut on one job.
+
+## Play the ML Engineering campaign
+
+If you are taking the Machine Learning Engineering pathway, you do not need to hold the whole roadmap in your head. [ML-CAMPAIGN.md](ML-CAMPAIGN.md) turns its 22 projects into a game: 8 acts, XP, ranks, badges, and boss reviews you cannot talk your way through. Each quest forces a concept, bans the shortcut that would replace it, and names the proof that ends it.
+
+```bash
+python3 scripts/game.py status     # rank, act progress, streak, next quest
+python3 scripts/game.py next       # the one quest to start now
+```
+
+- **Calendar:** [CURATED-PATH.md](CURATED-PATH.md) — 22 weeks, five datasets, one capstone
+- **Method:** [HOW-TO-LEARN.md](HOW-TO-LEARN.md) — the build, baseline, retrieve, write loop
+- **Lookup:** [CONCEPTS.md](CONCEPTS.md) — "I need concept X, which project forces it?"
+- **Tracker:** [PROGRESS.md](PROGRESS.md) — concept checklist and day 3/10/30 re-tests
+- **Project spec:** [templates/PROJECT-SPEC.md](templates/PROJECT-SPEC.md) — the README to fill in
+
+The campaign tracks the ML path only. The other four pathways keep their own files and their own projects; nothing in them is required to finish this game.
 
 ## How to choose a pathway
 
@@ -245,7 +263,7 @@ Take a real off-day. Deliberate practice is tiring if it is working.
 
 ## Progress checklist
 
-Copy this into a note or a fork of the repo and check boxes as you go.
+Copy this into a note or a fork of the repo and check boxes as you go. If you are on the ML path, [PROGRESS.md](PROGRESS.md) is the generated version with a day 3/10/30 re-test row per concept.
 
 **Shared fundamentals**
 

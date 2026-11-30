@@ -1,0 +1,459 @@
+# Campaign data for the Machine Learning Engineering path.
+#
+# A quest is one catalog project on the ML path: S01-S09, M01-M12, C1.
+# Narrative fields live here; the concept, shortcut ban, and proof gate come
+# from curriculum/projects.yaml so the two files cannot drift.
+#
+# scripts/build_campaign.py validates this file and generates ML-CAMPAIGN.md.
+# scripts/game.py reads it at runtime for the save-file CLI.
+
+campaign:
+  title: The Gradient Descent
+  subtitle: A 22-quest campaign through Machine Learning Engineering
+  path: Machine Learning Engineering
+  premise: >-
+    You join Baseline Labs as an intern. The portfolio is the product. Every
+    quest ships one artifact into the Vault, and every act ends with a review
+    you cannot talk your way through. Your rival, The Overfit, ships leaky
+    notebooks and pretty slides. Beat him with numbers that survive a rerun.
+  total_quests: 22
+
+ranks:
+  - xp: 0
+    title: Intern
+  - xp: 120
+    title: Apprentice
+  - xp: 300
+    title: Junior Engineer
+  - xp: 520
+    title: ML Engineer
+  - xp: 780
+    title: Senior ML Engineer
+  - xp: 1050
+    title: Lead ML Engineer
+  - xp: 1300
+    title: Staff ML Engineer
+  - xp: 1600
+    title: Principal
+
+acts:
+  - id: 0
+    name: Boot Camp
+    subtitle: A repo someone else can run
+    intro: >-
+      Nobody trusts a notebook that only opens on your laptop. This act is about
+      the boring machinery that makes every later number believable.
+    boss: B0
+  - id: 1
+    name: Number Sense
+    subtitle: Vectors, uncertainty, and a real table
+    intro: >-
+      You will compute by hand, then in NumPy, then on a messy public file. The
+      goal is not a course in mathematics. The goal is a bug you can explain.
+    boss: B1
+  - id: 2
+    name: The First Model
+    subtitle: Beat a baseline honestly
+    intro: >-
+      A model that cannot beat the mean is decoration. You learn the split, the
+      pipeline, the residual, and the refusal that belongs in every write-up.
+    boss: B2
+  - id: 3
+    name: The Pipeline
+    subtitle: Preprocessing that cannot see the future
+    intro: >-
+      Most impressive-looking numbers are leaks. You build the pipeline that
+      makes leakage structurally hard, then report quality by slice.
+    boss: B3
+  - id: 4
+    name: The Verdict
+    subtitle: Metrics, costs, and honest uncertainty
+    intro: >-
+      Accuracy is a comfort blanket. You pick a threshold from a cost matrix,
+      show calibration, validate across time, and let error analysis change a
+      decision.
+    boss: B4
+  - id: 5
+    name: The Machine Room
+    subtitle: Experiments that reproduce
+    intro: >-
+      A result you cannot rerun is a rumour. Configs, seeds, budgets, checkpoints,
+      and a log with a git hash. This is where adults do machine learning.
+    boss: B5
+  - id: 6
+    name: The Port
+    subtitle: Serve it, log it, notice when it breaks
+    intro: >-
+      The model leaves the notebook. You expose a contract, separate batch from
+      online, log predictions, and write the drift response before drift arrives.
+    boss: B6
+  - id: 7
+    name: The Panel
+    subtitle: One system, defended
+    intro: >-
+      The capstone is not a bigger notebook. It is a system a stranger can run,
+      a model card they can audit, and a two-page argument you can defend.
+    boss: B7
+
+quests:
+  - id: S01
+    act: 0
+    xp: 40
+    est: 3-5 h
+    requires: []
+    mission: >-
+      Build the lab. Create the repo, the virtual environment, and a README that
+      survives a clean clone.
+    reward: The Vault gets its first commit, and every later quest has a home.
+
+  - id: S02
+    act: 0
+    xp: 40
+    est: 3-4 h
+    requires: [S01]
+    mission: >-
+      Prove you can move a file through the shell and through a notebook without
+      a GUI, and that both paths agree.
+    reward: Shell fluency and a notebook you can rerun from the top.
+
+  - id: S03
+    act: 0
+    xp: 40
+    est: 3-5 h
+    requires: [S02]
+    mission: >-
+      Turn the lab into a template. One command installs and runs, with no
+      absolute paths and no global packages.
+    reward: A reusable project skeleton for all 19 remaining builds.
+
+  - id: S04
+    act: 1
+    xp: 40
+    est: 4-6 h
+    requires: [S03]
+    mission: >-
+      Implement vectors, a matrix-vector product, and a projection in NumPy, and
+      check them against arithmetic you did by hand.
+    reward: Linear algebra stops being notation and becomes array shapes.
+
+  - id: S05
+    act: 1
+    xp: 40
+    est: 4-6 h
+    requires: [S04]
+    mission: >-
+      Simulate an outcome, then estimate a mean with an interval you built by
+      resampling. Show what the interval does not mean.
+    reward: The first honest error bar in the Vault.
+
+  - id: S06
+    act: 1
+    xp: 40
+    est: 5-7 h
+    requires: [S05]
+    mission: >-
+      Load a public table, count what is missing, clean it without dropping rows
+      silently, and answer one question with two plots.
+    reward: A cleaning function with a fixture test.
+
+  - id: S07
+    act: 2
+    xp: 50
+    est: 6-8 h
+    requires: [S06]
+    mission: >-
+      Fit a pipeline against a dummy baseline on a frozen split. Then show the
+      score gap a leak would have produced.
+    reward: The first defensible classification number.
+
+  - id: S08
+    act: 2
+    xp: 50
+    est: 5-7 h
+    requires: [S07]
+    mission: >-
+      Predict a price, beat the mean predictor, and find the segment where your
+      model is worst.
+    reward: Residual plots that name a real failure.
+
+  - id: S09
+    act: 2
+    xp: 50
+    est: 5-7 h
+    requires: [S08]
+    mission: >-
+      Audit your own model. Write the card, find one slice or misuse problem,
+      and state what you refuse to use it for.
+    reward: A model card and the ethics habit that survives the rest of the path.
+
+  - id: M01
+    act: 3
+    xp: 70
+    est: 8-10 h
+    requires: [S09]
+    mission: >-
+      Build the leak-proof pipeline: encoding, imputation, and scaling all fitted
+      inside the folds. Publish the leaky-versus-clean gap.
+    reward: A pipeline you can reuse without re-deriving the leak rules.
+
+  - id: M02
+    act: 3
+    xp: 70
+    est: 7-9 h
+    requires: [M01]
+    mission: >-
+      Invent one feature and run a bake-off between two model families under the
+      same preprocessing. Keep the search budget tiny.
+    reward: A feature with evidence, and a bake-off table you can defend.
+
+  - id: M03
+    act: 3
+    xp: 70
+    est: 6-8 h
+    requires: [M02]
+    mission: >-
+      Report quality by slice, name the worst segment, and write the sentence you
+      would send a product manager.
+    reward: A slice report that turns a score into a decision input.
+
+  - id: M04
+    act: 4
+    xp: 70
+    est: 8-10 h
+    requires: [M03]
+    mission: >-
+      Define an explicit cost, pick a threshold on validation only, and show the
+      reliability curve. No accuracy headline.
+    reward: A cost-aware classifier and the calibration plot to defend it.
+
+  - id: M05
+    act: 4
+    xp: 70
+    est: 6-8 h
+    requires: [M04]
+    mission: >-
+      Compare a random split with a walk-forward split on time-ordered data, and
+      say which number you would ship.
+    reward: A time-aware evaluation habit.
+
+  - id: M06
+    act: 4
+    xp: 70
+    est: 7-9 h
+    requires: [M05]
+    mission: >-
+      Read 30 failures, tag them, ship one mitigation, and re-measure. Error
+      analysis has to change a decision.
+    reward: An error taxonomy and a measured improvement.
+
+  - id: M07
+    act: 5
+    xp: 70
+    est: 5-7 h
+    requires: [M06]
+    mission: >-
+      Put training behind a config and a seed. Run it twice, store metrics,
+      duration, and the git hash.
+    reward: A rerunnable training job instead of a lucky notebook.
+
+  - id: M08
+    act: 5
+    xp: 70
+    est: 6-8 h
+    requires: [M07]
+    mission: >-
+      Run a hyperparameter search with a hard budget that finishes on a CPU, and
+      report the budget next to the winner.
+    reward: A search you can defend against the overfitting objection.
+
+  - id: M09
+    act: 5
+    xp: 70
+    est: 6-8 h
+    requires: [M08]
+    mission: >-
+      Kill a training run and resume it without silently changing the result.
+      Document the procedure and checksum the data.
+    reward: Checkpoint discipline and a resume you have actually tested.
+
+  - id: M10
+    act: 6
+    xp: 70
+    est: 6-8 h
+    requires: [M09]
+    mission: >-
+      Serve the saved model behind FastAPI. One valid payload, one malformed
+      payload, both asserted in tests.
+    reward: The model leaves the notebook and answers over HTTP.
+
+  - id: M11
+    act: 6
+    xp: 70
+    est: 5-7 h
+    requires: [M10]
+    mission: >-
+      Score the same rows in batch and online, then prove the outputs match row
+      by row.
+    reward: A parity test and a batch path you trust.
+
+  - id: M12
+    act: 6
+    xp: 70
+    est: 6-8 h
+    requires: [M11]
+    mission: >-
+      Log inputs and predictions, summarize drift on one feature, and write the
+      response plan plus a pinned rollback step.
+    reward: The first operational dashboard and an incident answer.
+
+  - id: C1
+    act: 7
+    xp: 220
+    est: 20-30 h
+    requires: [M12]
+    mission: >-
+      Ship one evaluated ML service end to end: dataset, pipeline, baseline,
+      chosen model, model card, API or batch job, tests, and prediction logs.
+    reward: The Vault closes with a system a hiring manager can read in ten minutes.
+
+bosses:
+  - id: B0
+    act: 0
+    name: The Clean Room
+    xp: 40
+    badge: clean-room
+    brief: >-
+      A reviewer clones your repo into an empty directory, deletes nothing, and
+      runs only what the README says. No hints, no narration.
+    proof: >-
+      Paste the clone-and-run transcript, including the Python version and the
+      output of the demo or test command.
+
+  - id: B1
+    act: 1
+    name: The Auditor
+    xp: 40
+    badge: number-sense
+    brief: >-
+      The Auditor asks you to explain one matrix product and one confidence
+      interval without notes, then changes one number and asks what happens.
+    proof: >-
+      Write the two explanations from memory, then re-run your code with the
+      changed number and record whether your prediction held.
+
+  - id: B2
+    act: 2
+    name: The Skeptic
+    xp: 40
+    badge: skeptic
+    brief: >-
+      The overfit is on the board. Defend your metric, your baseline, your split,
+      and the harm if the model is wrong. One unsupported claim and you lose.
+    proof: >-
+      A one-page defence with the baseline number, the metric choice, the split
+      diagram, and one subgroup or misuse finding.
+
+  - id: B3
+    act: 3
+    name: The Leak
+    xp: 40
+    badge: leak-hunter
+    brief: >-
+      The Overfit hands you a notebook with a suspiciously high score. Find the
+      leak, prove it with a controlled rerun, and fix it without changing the
+      model.
+    proof: >-
+      A before-and-after table showing the clean score, plus one sentence naming
+      the exact line or step that leaked.
+
+  - id: B4
+    act: 4
+    name: The Cost Center
+    xp: 40
+    badge: cost-aware
+    brief: >-
+      Finance asks why your threshold is where it is. Show the cost matrix, the
+      calibration evidence, and the sensitivity of the decision to a wrong cost.
+    proof: >-
+      A cost table, the threshold chosen on validation, and one rerun with a
+      different false-negative cost that changes or does not change the decision.
+
+  - id: B5
+    act: 5
+    name: The Reproducer
+    xp: 40
+    badge: immutable
+    brief: >-
+      You are given a commit hash and a config from last month. Reproduce the
+      number. If you cannot, explain exactly what is missing and add it.
+    proof: >-
+      The reproduced metric, the hash and config used, and either a match or a
+      written missing-artifact list.
+
+  - id: B6
+    act: 6
+    name: The Incident
+    xp: 40
+    badge: on-call
+    brief: >-
+      A schema change hits the endpoint and predictions drift. Restore service,
+      say who was affected, and write the follow-up action.
+    proof: >-
+      A failing request, the 422 or fallback response, the rollback or fix, the
+      restored smoke test, and a three-line incident note naming affected users.
+
+  - id: B7
+    act: 7
+    name: The Panel
+    xp: 40
+    badge: panel
+    brief: >-
+      Three reviewers, ten minutes, no slides. Metric, split, baseline, failure
+      modes, ethics, and what you would do with one more month.
+    proof: >-
+      The two-page capstone write-up, the live demo command, and three questions
+      you could not answer, written down honestly.
+
+badges:
+  - id: first-commit
+    name: First Commit
+    condition: {type: quest-count, value: 1}
+  - id: clean-room
+    name: Clean Room
+    condition: {type: boss, value: B0}
+  - id: number-sense
+    name: Number Sense
+    condition: {type: boss, value: B1}
+  - id: skeptic
+    name: The Skeptic Survived
+    condition: {type: boss, value: B2}
+  - id: leak-hunter
+    name: Leak Hunter
+    condition: {type: boss, value: B3}
+  - id: cost-aware
+    name: Cost Aware
+    condition: {type: boss, value: B4}
+  - id: immutable
+    name: Immutable
+    condition: {type: boss, value: B5}
+  - id: on-call
+    name: On Call
+    condition: {type: boss, value: B6}
+  - id: panel
+    name: Panel Cleared
+    condition: {type: boss, value: B7}
+  - id: baseline-slayer
+    name: Baseline Slayer
+    condition: {type: quest-ids, value: [S08, M02, M05, M06]}
+  - id: streak-7
+    name: Seven-Day Streak
+    condition: {type: streak, value: 7}
+  - id: streak-30
+    name: Thirty-Day Streak
+    condition: {type: streak, value: 30}
+  - id: deep-work-40
+    name: Forty Hours Deep
+    condition: {type: hours, value: 40}
+  - id: full-path
+    name: The Whole Descent
+    condition: {type: quest-count, value: 22}
