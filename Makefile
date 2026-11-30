@@ -1,10 +1,10 @@
 .PHONY: status next test check all
 
 status:
-	python3 scripts/game.py status
+	./run.sh status
 
 next:
-	python3 scripts/game.py next
+	./run.sh next
 
 test:
 	python3 -m unittest discover -s tests -v

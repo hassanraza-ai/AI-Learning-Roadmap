@@ -63,8 +63,8 @@ The shared core is the same for everyone: Python, tooling, math and data fluency
 If you are taking the Machine Learning Engineering pathway, you do not need to hold the whole roadmap in your head. [ML-CAMPAIGN.md](ML-CAMPAIGN.md) turns its 22 projects into a game: 8 acts, XP, ranks, badges, and boss reviews you cannot talk your way through. Each quest forces a concept, bans the shortcut that would replace it, and names the proof that ends it.
 
 ```bash
-python3 scripts/game.py status     # rank, act progress, streak, next quest
-python3 scripts/game.py next       # the one quest to start now
+./run.sh status     # rank, act progress, streak, next quest
+./run.sh next       # the one quest to start now
 ```
 
 - **Calendar:** [CURATED-PATH.md](CURATED-PATH.md) — 22 weeks, five datasets, one capstone

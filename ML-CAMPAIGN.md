@@ -20,13 +20,13 @@ Progress is tracked in the save file by the CLI, and mirrored in [PROGRESS.md](P
 ## How to play
 
 ```bash
-python3 scripts/game.py status          # rank, XP, streak, next quest
-python3 scripts/game.py next            # the only quest you should start now
-python3 scripts/game.py quest M01       # full quest card and proof gate
-python3 scripts/game.py complete M01 --proof "repo URL + the number it produced"
-python3 scripts/game.py boss B0 --proof "clone-and-run transcript"
-python3 scripts/game.py log --hours 1.5 --note "finished the parser test"
-python3 scripts/game.py badges
+./run.sh status          # rank, XP, streak, next quest
+./run.sh next            # the only quest you should start now
+./run.sh quest M01       # full quest card and proof gate
+./run.sh complete M01 --proof "repo URL + the number it produced"
+./run.sh boss B0 --proof "clone-and-run transcript"
+./run.sh log --hours 1.5 --note "finished the parser test"
+./run.sh badges
 ```
 
 The CLI writes [`game/save.yaml`](game/save.yaml). It refuses a quest before its prerequisites, and it refuses a proof shorter than a real sentence. That is the point: the game cannot be won by clicking.
