@@ -1,0 +1,269 @@
+# Competency targets for the AI Learning Roadmap.
+#
+# This file is layer 1 and 2 of the curriculum: who the roadmap is for, what
+# "good" means at each level, and how deep each concept has to go for each exit
+# profile. The projects in projects.yaml are layer 3 (what you build); the proof
+# gates, bosses, and capstones are layer 4 (how we know it worked).
+#
+# Levels are mastery levels, not difficulty:
+#   L0  Recognize        can define it and spot it in someone else's work
+#   L1  Apply with guide  can do it while following a worked example
+#   L2  Independent       can do it on a new dataset without notes
+#   L3  Design and defend can choose the approach and justify the tradeoffs
+#   L4  Extend and teach  can improve it, critique it, and teach it cold
+#
+# A concept gets its target from its group default, then any override for that
+# profile. The generator expands the three profiles into a full matrix, derives
+# the core / path / breadth rings, and fails if a concept is neither targeted nor
+# explicitly out of scope.
+#
+# Editing rules:
+#   - Every concept in concepts.yaml gets a level for every profile. Defaults
+#     cover the normal case; overrides are for the exceptions, and are the only
+#     place a level should ever be hand-set.
+#   - A concept whose highest target is L1 or L0 must be listed in out_of_scope
+#     with a reason. Silence is not an exclusion.
+#   - Raising a target above L2 is a promise: the concept needs a project proof
+#     gate plus a boss or capstone that can test design decisions.
+
+version: 1
+
+levels:
+  - id: L0
+    name: Recognize
+    evidence: Names the idea and spots it in someone else's code or paper. No independent use.
+  - id: L1
+    name: Apply with guide
+    evidence: Reproduces a worked example with notes open. Cannot yet choose the method.
+  - id: L2
+    name: Independent
+    evidence: Uses it on a new dataset or codebase without notes, and the project proof gate passes.
+  - id: L3
+    name: Design and defend
+    evidence: Chooses the approach, justifies the tradeoff, and answers "why not the alternative?" in a boss review.
+  - id: L4
+    name: Extend and teach
+    evidence: Improves or critiques the method, reproduces a result, and teaches it from a blank page.
+
+profiles:
+  - id: engineer
+    name: AI Engineer
+    who: Ships evaluated ML and LLM systems into production, and owns them after launch.
+    exit: >
+      One deployed system with a model card, a slice report, a reproduced metric,
+      and an incident note. Can be handed a vague problem and return a scoped,
+      measured, monitored service.
+    evidence: Deployed service, CI, logs, rollback drill, capstone defence.
+    defaults:
+      Foundations: 2
+      Classical ML: 3
+      Deep Learning: 2
+      LLM Applications: 3
+      Production: 3
+      Statistics & Decisions: 2
+      Research: 1
+      Ladder builds: 0
+    overrides:
+      env-tooling: 3
+      git-workflow: 3
+      tabular-wrangling: 3
+      missing-data: 3
+      tidy-data: 3
+      # Classical ML: design-level on the failure modes that decide whether a
+      # number is trustworthy; literacy on the model families themselves.
+      linear-models: 2
+      trees-ensembles: 2
+      regularization: 2
+      precision-recall: 2
+      imbalance: 2
+      feature-engineering: 2
+      encoding: 2
+      # Deep learning: strong on embeddings and attention because they reach
+      # production; literacy on the training-only machinery.
+      embeddings: 3
+      attention: 3
+      tokenization: 1
+      convolution: 1
+      augmentation: 1
+      language-modeling: 1
+      sequence-models: 1
+      generative-models: 1
+      # LLM applications: shipping evals and traces is the job.
+      model-as-judge: 2
+      tool-use: 2
+      agents: 2
+      lora: 1
+      dataset-card: 2
+      # Production: everything that pages you at 2am is design-level.
+      slo: 2
+      rollback: 2
+      prompt-registry: 2
+      threat-model: 2
+      causal: 1
+      segmentation: 1
+      # Research: read enough to implement a paper, not to write one.
+      reproduction: 2
+      seeds-error-bars: 2
+      profiling: 2
+      writing: 3
+      documentation: 4
+      preregistration: 0
+      time-series-validation: 2
+      forecasting-baselines: 2
+
+  - id: analyst
+    name: Analyst
+    who: Turns data into decisions that survive scrutiny, without owning the serving stack.
+    exit: >
+      An experiment or analysis that names its assumptions, quantifies uncertainty,
+      separates correlation from causation where it matters, and ends in a written
+      recommendation a decision-maker can act on.
+    evidence: Decision memo, experiment readout, slice and uncertainty report.
+    defaults:
+      Foundations: 3
+      Classical ML: 2
+      Deep Learning: 1
+      LLM Applications: 1
+      Production: 1
+      Statistics & Decisions: 3
+      Research: 2
+      Ladder builds: 0
+    overrides:
+      env-tooling: 2
+      git-workflow: 2
+      shell-cli: 2
+      linear-algebra: 1
+      gradients: 1
+      splits: 3
+      leakage: 3
+      baselines: 3
+      metrics: 3
+      regression-metrics: 3
+      error-analysis: 3
+      documentation: 3
+      fairness-slices: 3
+      regularization: 1
+      prompting: 2
+      evals: 2
+      tool-use: 0
+      agents: 0
+      trace-eval: 0
+      lora: 0
+      containers: 0
+      rollback: 0
+      prompt-registry: 0
+      causal: 2
+      ablations: 1
+      scaling: 0
+      profiling: 0
+      time-series-validation: 2
+      forecasting-baselines: 1
+
+  - id: researcher
+    name: Researcher
+    who: Reproduces published results, finds the load-bearing assumption, and extends it.
+    exit: >
+      A reproduction with error bars, one ablation that changes the conclusion, and
+      a write-up that states what would falsify the claim. Can read a paper and
+      rebuild its central experiment from the description.
+    evidence: Reproduction repo, ablation table, paper-style write-up, review.
+    defaults:
+      Foundations: 2
+      Classical ML: 2
+      Deep Learning: 3
+      LLM Applications: 2
+      Production: 1
+      Statistics & Decisions: 2
+      Research: 4
+      Ladder builds: 1
+    overrides:
+      linear-algebra: 3
+      gradients: 3
+      probability: 3
+      uncertainty: 3
+      git-workflow: 1
+      tidy-data: 1
+      # Classical ML: enough to build a credible baseline and spot a leak.
+      threshold-costs: 1
+      feature-engineering: 1
+      pipelines: 1
+      encoding: 1
+      regularization: 1
+      # Deep learning: the core of the track; skip the deployment-only pieces.
+      convolution: 2
+      augmentation: 2
+      transfer-learning: 2
+      embeddings: 2
+      tokenization: 2
+      sequence-models: 2
+      tool-use: 1
+      agents: 1
+      trace-eval: 1
+      rag: 3
+      evals: 3
+      retrieval-metrics: 3
+      lora: 3
+      dataset-card: 3
+      artifact-versioning: 2
+      api-validation: 0
+      slo: 0
+      rollback: 0
+      multiple-comparisons: 3
+      ab-testing: 3
+      segmentation: 1
+      scaling: 3
+      profiling: 2
+      preregistration: 3
+      time-series-validation: 2
+      ranking-metrics: 2
+      rl-policy: 2
+
+# The learner this repository is tuned for. The generator adds a "Your target"
+# column equal to the maximum of the selected profiles, and reports where the two
+# tracks disagree, because that disagreement is the real workload.
+learner:
+  name: Hassan
+  targets: [engineer, researcher]
+  statement: >
+    Top-tier AI Engineer and Researcher. Engineering is the base: every idea has
+    to run, be measured, and survive a rerun. Research is the differentiator:
+    every strong result has to be reproduced, ablated, and explained. Neither
+    track is allowed to substitute for the other.
+  warning: >
+    Engineer and Researcher disagree about production and about research method.
+    The matrix keeps both, and the divergence table below is the price of the
+    dual track: it is the set of concepts you must carry at two depths at once.
+
+# Concepts that no profile targets above L1. Every one needs a reason here.
+out_of_scope:
+  - id: recsys
+    reason: >
+      Recommendation systems are a separate product domain with their own metrics
+      and serving pattern. The ladder build is enough unless you take the recsys
+      elective after the capstone.
+
+# Phase D of the blueprint: every targeted concept that has no catalog project
+# gets a decision. "add-project" goes on the catalog backlog; "accept" means the
+# ladder build is genuinely enough for this profile. Silence is a warning.
+gap_decisions:
+  generative-models:
+    decision: add-project
+    note: >
+      A researcher needs an L3 generative model, and a ladder build is not a
+      project. Backlog: a small diffusion or VAE built from scratch, with a
+      sample-quality and mode-collapse check.
+  forecasting-baselines:
+    decision: accept
+    note: >
+      Time series is an elective. The ladder bench is enough unless the capstone
+      is a forecasting system.
+  ranking-metrics:
+    decision: accept
+    note: >
+      Ranking is an elective. The ladder bench covers the metric, not a serving
+      system.
+  rl-policy:
+    decision: accept
+    note: >
+      Reinforcement learning is an elective. The ladder bench is enough to read
+      the literature; it is not a claimed competency.

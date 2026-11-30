@@ -1,6 +1,6 @@
 # Project index
 
-This catalog lists every project in the roadmap. Each project has a **starter**, **core**, and **stretch** deliverable, defined in the linked section. You are not expected to complete all **80** projects.
+This catalog lists every project in the roadmap. Each project has a **starter**, **core**, and **stretch** deliverable, defined in the linked section. You are not expected to complete all **80** projects. Which projects matter for which exit profile is defined in [CURRICULUM.md](CURRICULUM.md).
 
 **Playing the Machine Learning Engineering campaign?** It uses S01–S09, M01–M12, and C1 only. Start at [ML-CAMPAIGN.md](ML-CAMPAIGN.md); the concept lookup is [CONCEPTS.md](CONCEPTS.md) and the generated tracker is [PROGRESS.md](PROGRESS.md).
 

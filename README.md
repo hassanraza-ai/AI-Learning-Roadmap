@@ -11,6 +11,7 @@ A hands-on AI learning roadmap from basics to advanced, built around real projec
 - [Why learn this way](#why-learn-this-way)
 - [How to use this roadmap](#how-to-use-this-roadmap)
 - [Learning levels](LEARNING-LEVELS.md)
+- [Curriculum blueprint](#curriculum-blueprint)
 - [Play the ML Engineering campaign](#play-the-ml-engineering-campaign)
 - [How to choose a pathway](#how-to-choose-a-pathway)
 - [Roadmap shape](#roadmap-shape)
@@ -57,6 +58,12 @@ The shared core is the same for everyone: Python, tooling, math and data fluency
 ## Learning levels
 
 [LEARNING-LEVELS.md](LEARNING-LEVELS.md) is the broad, implementation-first ladder: three seasons (Beginner, Intermediate, Advanced) and seven benches. Each season you download a real dataset or install a real environment and build the milestone yourself. The pathways below are the deep cut on one job.
+
+## Curriculum blueprint
+
+[CURRICULUM.md](CURRICULUM.md) is the layer above the project catalog. It defines who the roadmap is for, the five mastery levels, and how deep every one of the 88 concepts has to go for each exit profile (AI Engineer, Analyst, Researcher). The matrix is generated from [`curriculum/competencies.yaml`](curriculum/competencies.yaml), so the coverage claims and the gap report are checkable instead of asserted.
+
+The blueprint is tuned for one learner: **top-tier AI Engineer and Researcher**. Engineering is the base — every idea has to run, be measured, and survive a rerun. Research is the differentiator — every strong result has to be reproduced, ablated, and explained. The page shows exactly where those two tracks disagree, because that disagreement is the real workload.
 
 ## Play the ML Engineering campaign
 
