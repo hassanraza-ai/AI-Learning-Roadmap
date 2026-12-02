@@ -66,8 +66,9 @@ Every fourth session, do not push forward. Instead:
 - apply it to a different dataset, and
 - write one paragraph on what transferred and what did not.
 
-Example: after M04 (cost-sensitive thresholds), go back to the SMS model from S02 and
-pick a threshold from a cost matrix. Same idea, new surface.
+Example: after M04 (cost-sensitive thresholds on Titanic), fit the S07 classifier on
+the SMS file you counted in S02 and pick the threshold from a cost matrix. Same idea,
+new surface.
 
 ## Keep an error log
 
