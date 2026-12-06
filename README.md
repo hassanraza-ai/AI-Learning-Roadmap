@@ -44,7 +44,7 @@ A free-first, project-based curriculum for learning **AI engineering and researc
 
 Most people who stall in AI study have watched a lot and shipped very little. This roadmap inverts that: **you learn by building**, then you use short, high-quality references to fill the gaps the project exposes.
 
-That is not just a taste preference. Retrieval practice — actively reconstructing what you know, rather than re-watching or re-reading — produces stronger long-term retention than additional study of the same material (Karpicke and Roediger, 2008, [*Science*](https://www.science.org/doi/10.1126/science.1152408)). Deliberate practice — focused work on a skill just beyond your current ability, with feedback, not casual repetition — is the mechanism behind expert performance in Ericsson, Krampe, and Tesch-Römer (1993, [Psychological Review](https://doi.org/10.1037/0033-295X.100.3.363)). The projects below are the practice. Lectures and books are the briefing.
+That is not just a taste preference. Retrieval practice — actively reconstructing what you know, rather than re-watching or re-reading — produces stronger long-term retention than additional study of the same material (Karpicke and Roediger, 2008, [*Science* article record](https://pubmed.ncbi.nlm.nih.gov/18276894/)). Deliberate practice — focused work on a skill just beyond your current ability, with feedback, not casual repetition — is the mechanism behind expert performance in Ericsson, Krampe, and Tesch-Römer (1993, [Psychological Review publication record](https://lirias.kuleuven.be/316700)). The projects below are the practice. Lectures and books are the briefing.
 
 A few rules that follow from that research:
 
@@ -191,8 +191,8 @@ Complete F0–F2 before branching. Each project has a **starter**, **core**, and
 
 **Free resources (start here)**
 
-- [Essence of linear algebra preview](https://www.3blue1brown.com/lessons/eola-preview) — start of 3Blue1Brown’s visual linear algebra series; continue through the series on the same site.
-- [Mathematics for Deep Learning](https://www.d2l.ai/) — free appendix in *Dive into Deep Learning* (linear algebra, calculus, probability). Use the PyTorch track later; the math chapters are useful now.
+- [Essence of linear algebra preview](https://www.3blue1brown.com/lessons/eola-preview/) — start of 3Blue1Brown’s visual linear algebra series; continue through the series on the same site.
+- [Mathematics for Deep Learning](https://d2l.ai/) — free appendix in *Dive into Deep Learning* (linear algebra, calculus, probability). Use the PyTorch track later; the math chapters are useful now.
 - [NumPy: the absolute basics for beginners](https://numpy.org/doc/stable/user/absolute_beginners.html)
 - [pandas getting started](https://pandas.pydata.org/docs/getting_started/index.html)
 - [An Introduction to Statistical Learning (ISLP)](https://www.statlearning.com/) — official site for the Python edition; labs at the end of each chapter. Start with the opening chapters on statistical learning and data.
@@ -312,7 +312,7 @@ Only sources checked while writing this roadmap (November 2026) are listed. If a
 
 - [Practical Deep Learning for Coders](https://course.fast.ai/) and [Part 2: Deep Learning Foundations to Stable Diffusion](https://course.fast.ai/Lessons/part2.html)
 - [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) and the [nn-zero-to-hero](https://github.com/karpathy/nn-zero-to-hero) notebooks
-- [Dive into Deep Learning](https://www.d2l.ai/)
+- [Dive into Deep Learning](https://d2l.ai/)
 - [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/en/chapter1/1) ([announcement of the NLP-to-LLM refresh](https://huggingface.co/blog/llm-course); [setup chapter](https://huggingface.co/learn/llm-course/en/chapter0/1); [source](https://github.com/huggingface/course))
 - [Hugging Face AI Agents Course](https://huggingface.co/learn/agents-course/en/unit0/introduction)
 - [Full Stack Deep Learning courses](https://fullstackdeeplearning.com/course/), [2022 course](https://fullstackdeeplearning.com/course/2022/), and [LLM Bootcamp](https://fullstackdeeplearning.com/llm-bootcamp/) (April 2023 recordings; the site notes that tools have evolved)
@@ -321,7 +321,7 @@ Only sources checked while writing this roadmap (November 2026) are listed. If a
 - [Made With ML — MLOps Course](https://madewithml.com/courses/mlops/)
 - [An Introduction to Statistical Learning](https://www.statlearning.com/)
 - [Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course)
-- [DeepLearning.AI short course catalog](https://www.deeplearning.ai/short-courses/) — many short courses are free with an account; professional certificates are paid. Use only after the open materials above.
+- [DeepLearning.AI short course catalog](https://www.deeplearning.ai/courses?types=short_course) — optional. Check the individual course for free access, subscriptions, and certificate fees; use the open materials above first.
 - [Spinning Up in Deep RL](https://spinningup.openai.com/en/latest/)
 
 **Official docs and tooling**
@@ -329,11 +329,11 @@ Only sources checked while writing this roadmap (November 2026) are listed. If a
 - [Python Tutorial](https://docs.python.org/3/tutorial/index.html), [Pro Git](https://git-scm.com/book/en/v2), [Missing Semester](https://missing.csail.mit.edu/)
 - [NumPy beginners guide](https://numpy.org/doc/stable/user/absolute_beginners.html), [pandas getting started](https://pandas.pydata.org/docs/getting_started/index.html)
 - [scikit-learn getting started](https://scikit-learn.org/stable/getting_started.html), [User Guide](https://scikit-learn.org/stable/user_guide.html)
-- [PyTorch tutorials](https://pytorch.org/tutorials/)
+- [PyTorch tutorials](https://docs.pytorch.org/tutorials/)
 - [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/)
-- [Docker Get started](https://docs.docker.com/get-started/)
+- [Docker Get started](https://docs.docker.com/learn/)
 - [Hugging Face PEFT](https://huggingface.co/docs/peft/index)
-- [3Blue1Brown, Essence of linear algebra preview](https://www.3blue1brown.com/lessons/eola-preview)
+- [3Blue1Brown, Essence of linear algebra preview](https://www.3blue1brown.com/lessons/eola-preview/)
 - [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) (Jay Alammar)
 
 **Papers and practice essays**
@@ -351,7 +351,7 @@ Only sources checked while writing this roadmap (November 2026) are listed. If a
 
 **Learning science**
 
-- Karpicke, J. D., and Roediger, H. L., III (2008). The critical importance of retrieval for learning. *Science*. [https://www.science.org/doi/10.1126/science.1152408](https://www.science.org/doi/10.1126/science.1152408)
+- Karpicke, J. D., and Roediger, H. L., III (2008). The critical importance of retrieval for learning. *Science*. [https://pubmed.ncbi.nlm.nih.gov/18276894/](https://pubmed.ncbi.nlm.nih.gov/18276894/)
 - Ericsson, K. A., Krampe, R. T., and Tesch-Römer, C. (1993). The role of deliberate practice in the acquisition of expert performance. *Psychological Review*. [https://doi.org/10.1037/0033-295X.100.3.363](https://doi.org/10.1037/0033-295X.100.3.363)
 
 **Notes on access**
