@@ -1,6 +1,19 @@
 # AI Learning Roadmap
 
-A hands-on AI learning roadmap from basics to advanced, built around real projects rather than passive courses.
+![AI Learning Roadmap: a shared foundations route branching into five specializations](docs/assets/roadmap-banner.svg)
+
+A free-first, project-based curriculum for learning **AI engineering and research**. Start with shared foundations, choose one of five pathways, and finish with a capstone you can run, evaluate, and explain.
+
+## Start here
+
+| Your starting point | Open this first |
+| --- | --- |
+| New to AI and not sure where to start | [Shared fundamentals](#shared-fundamentals): learn the tools, math, and first ML practices. |
+| Prefer a guided sequence of practical projects | [The ML Engineering campaign](ML-CAMPAIGN.md): work through 22 quests or use [the calendar](CURATED-PATH.md). |
+| Already building models and choosing a specialization | [Compare the five pathways](#how-to-choose-a-pathway), then check [the competency blueprint](CURRICULUM.md). |
+| Want to find the next project at your skill level | [Learning levels](LEARNING-LEVELS.md): choose a beginner, intermediate, or advanced milestone. |
+
+**The learning loop:** build a small artifact → set a baseline → evaluate the result → write down what you learned. You do not need to complete every track.
 
 > **Attribution and a caveat.** This roadmap was researched and written by an AI agent (Grok Bot) for Hassan (GitHub username: hassanraza-ai). Links and recommendations were checked against official pages in November 2026, but courses, docs, and URLs change. Please verify links and judge resources yourself before you rely on them.
 
