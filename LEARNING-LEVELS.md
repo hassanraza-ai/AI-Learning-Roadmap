@@ -101,7 +101,7 @@ Pick one crate.
 
 Pick one. Both are gzip-compressed IDX. Parse them. A dataset class that hides the file teaches you nothing yet.
 
-**MNIST digits, raw bytes.** This is the strong first crate when you want bytes rather than a CSV. On this check the original directory [yann.lecun.com/exdb/mnist/](http://yann.lecun.com/exdb/mnist/) was an empty index, and `train-images-idx3-ubyte.gz` on that host returned 404. Use a mirror. PyTorch’s current loader lists the first one; the same four names also responded from the second.
+**MNIST digits, raw bytes.** For the original 28×28 digit benchmark and split sizes, see the [MNIST dataset catalog](https://www.tensorflow.org/datasets/catalog/mnist). For the IDX parsing exercise, use the mirror files below rather than the old author-hosted download links.
 
 Mirror A, `https://ossci-datasets.s3.amazonaws.com/mnist/`:
 
@@ -114,12 +114,12 @@ Mirror B, same filenames under `https://storage.googleapis.com/cvdf-datasets/mni
 
 Layout, checked on the files: big-endian int32 headers. The train image file is magic **2051**, then 60,000, then 28, then 28, then uint8 pixels in row-major order. The train label file is magic **2049**, then 60,000, then one uint8 label per image. The test label file is 10,000 labels. Use the same image layout for the test images.
 
-**Fashion-MNIST.** Zalando’s 28×28 clothing images, same IDX layout as MNIST, which the project README states and which matched the label file checked here (magic 2049, 60,000 labels). Labels: 0 T-shirt/top, 1 Trouser, 2 Pullover, 3 Dress, 4 Coat, 5 Sandal, 6 Shirt, 7 Sneaker, 8 Bag, 9 Ankle boot. Repo: [zalandoresearch/fashion-mnist](https://github.com/zalandoresearch/fashion-mnist). Files:
+**Fashion-MNIST.** Zalando’s 28×28 clothing images, same IDX layout as MNIST, which the project README states and which matched the label file checked here (magic 2049, 60,000 labels). Labels: 0 T-shirt/top, 1 Trouser, 2 Pullover, 3 Dress, 4 Coat, 5 Sandal, 6 Shirt, 7 Sneaker, 8 Bag, 9 Ankle boot. Repo: [zalandoresearch/fashion-mnist](https://github.com/zalandoresearch/fashion-mnist). The original project keeps these IDX files in its repository:
 
-- [train-images-idx3-ubyte.gz](http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/train-images-idx3-ubyte.gz)
-- [train-labels-idx1-ubyte.gz](http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/train-labels-idx1-ubyte.gz)
-- [t10k-images-idx3-ubyte.gz](http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/t10k-images-idx3-ubyte.gz)
-- [t10k-labels-idx1-ubyte.gz](http://fashion-mnist.s3-website.eu-central-1.amazonaws.com/t10k-labels-idx1-ubyte.gz)
+- [train-images-idx3-ubyte.gz](https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-images-idx3-ubyte.gz)
+- [train-labels-idx1-ubyte.gz](https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/train-labels-idx1-ubyte.gz)
+- [t10k-images-idx3-ubyte.gz](https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-images-idx3-ubyte.gz)
+- [t10k-labels-idx1-ubyte.gz](https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/t10k-labels-idx1-ubyte.gz)
 
 **Build.** Draw a small grid of images from arrays you parsed. Then a from-scratch NumPy classifier on raw pixels: k-nearest neighbors, or logistic regression. A documented subset of the training set is fine if a full pairwise k-NN is too slow; write the subset size in the README. Baseline: always predict the most common training label. Evaluate on a fixed slice of the official test file.
 
@@ -250,14 +250,14 @@ You’re ready for the next level when the API tests pass from the README, the N
 - [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) and the [notebooks](https://github.com/karpathy/nn-zero-to-hero), starting at micrograd.
 - [PyTorch tutorials](https://pytorch.org/tutorials/).
 - [CS231n notes](https://cs231n.github.io/) on backprop and convolutions.
-- [Dive into Deep Learning](https://www.d2l.ai/) and its [math appendix](https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/index.html).
+- [Dive into Deep Learning](https://www.d2l.ai/) and its [math appendix](https://d2l.ai/chapter_mathematics-for-deep-learning/index.html).
 - [Practical Deep Learning for Coders](https://course.fast.ai/), if you want a working stack beside the from-scratch net.
 - [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html), to check a model you already wrote.
 - [pandas getting started](https://pandas.pydata.org/docs/getting_started/index.html), once the files have real headers and missing fields.
-- Sutton and Barto, *Reinforcement Learning: An Introduction*, second edition. The book page links a free PDF: [the-book-2nd.html](http://incompleteideas.net/book/the-book-2nd.html), [RLbook2020.pdf](http://incompleteideas.net/book/RLbook2020.pdf). Read the early chapters on finite Markov decision processes and tabular methods for FrozenLake.
+- Sutton and Barto, *Reinforcement Learning: An Introduction*, second edition. Use the [MIT Press second-edition page](https://mitpress.mit.edu/9780262039246/reinforcement-learning/) and its **Other Open Access edition** link to the authors’ free PDF. Read the early chapters on finite Markov decision processes and tabular methods for FrozenLake.
 - [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/).
 
-**💲 Optional (paid).** The print edition of Sutton and Barto, linked from the same [book page](http://incompleteideas.net/book/the-book-2nd.html). The free PDF is the book this ladder uses.
+**💲 Optional (paid).** The print edition of Sutton and Barto, listed on the [MIT Press edition page](https://mitpress.mit.edu/9780262039246/reinforcement-learning/). Use the publisher’s **Other Open Access edition** link for this ladder.
 
 ## Advanced — Hand it to someone
 
@@ -282,8 +282,8 @@ Papers and references, after your first samples exist:
 
 - Kingma and Welling, [Auto-Encoding Variational Bayes](https://arxiv.org/abs/1312.6114).
 - Goodfellow et al., [Generative Adversarial Nets](https://arxiv.org/abs/1406.2661).
-- The [VAE example](https://github.com/pytorch/examples/tree/main/vae) in the PyTorch examples repo.
-- The [DCGAN tutorial](https://pytorch.org/tutorials/beginner/dcgan_faces_tutorial.html), for the shape of a GAN training loop. Point that loop at MNIST or Fashion-MNIST.
+- The [VAE example](https://github.com/pytorch/examples/blob/main/vae/README.md) in the PyTorch examples repo.
+- The [DCGAN tutorial](https://docs.pytorch.org/tutorials/beginner/dcgan_faces_tutorial.html), for the shape of a GAN training loop. Point that loop at MNIST or Fashion-MNIST.
 - The [GAN chapter](https://d2l.ai/chapter_generative-adversarial-networks/gan.html) in *Dive into Deep Learning*.
 
 **Done when.** The README regenerates the sample grid from a saved checkpoint, and the note says what a viewer should refuse to conclude from it.
@@ -315,7 +315,7 @@ Reading, after the baseline exists: [Machine Learning Crash Course, recommendati
 
 **CartPole-v1.** `gymnasium.make("CartPole-v1")`. The observation is four floats: cart position, cart velocity, pole angle, pole angular velocity. Actions are 0 (push left) and 1 (push right). The default reward is +1 per step, including the terminating step. The episode ends if the pole angle passes ±12°, the cart position passes ±2.4, or the length passes 500. The docs give a default reward threshold of 500 for v1. Page: [Cart Pole](https://gymnasium.farama.org/environments/classic_control/cart_pole/).
 
-**Build.** A learned policy: REINFORCE with a small policy network, or a tiny DQN. The policy-gradient chapter of the free [Sutton and Barto PDF](http://incompleteideas.net/book/RLbook2020.pdf) is the reading. Random search over a linear policy is a legal baseline, and it is not the learned policy you are here to write. Report mean return over 50 episodes for a random agent and for your agent, on at least two seeds.
+**Build.** A learned policy: REINFORCE with a small policy network, or a tiny DQN. The policy-gradient chapter of the [free online edition of Sutton and Barto](https://mitpress.mit.edu/9780262039246/reinforcement-learning/) is the reading (choose **Other Open Access edition**). Random search over a linear policy is a legal baseline, and it is not the learned policy you are here to write. Report mean return over 50 episodes for a random agent and for your agent, on at least two seeds.
 
 **Done when.** Your mean return beats the random agent on those seeds. Call the environment “solved” only if you also meet the threshold stated on the Cart Pole page, and show the eval that supports it.
 
@@ -350,7 +350,7 @@ You’ve finished this ladder when a stranger can start your container from the 
 
 ### Free resources
 
-The papers, docs, and dataset pages linked on the benches above are the reading list. In particular, keep [Zero to Hero](https://karpathy.ai/zero-to-hero.html), the [Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/), [Attention Is All You Need](https://arxiv.org/abs/1706.03762), the [Sutton and Barto PDF](http://incompleteideas.net/book/RLbook2020.pdf), and the [Spaces overview](https://huggingface.co/docs/hub/spaces-overview) next to the code.
+The papers, docs, and dataset pages linked on the benches above are the reading list. In particular, keep [Zero to Hero](https://karpathy.ai/zero-to-hero.html), the [Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/), [Attention Is All You Need](https://arxiv.org/abs/1706.03762), the [Sutton and Barto book page](https://mitpress.mit.edu/9780262039246/reinforcement-learning/), and the [Spaces overview](https://huggingface.co/docs/hub/spaces-overview) next to the code.
 
 **💲 Optional (paid).** On the [CS224N course page](https://web.stanford.edu/class/cs224n/), Stanford describes XCS224N, the professional-program version, as a medium fee with a certificate, and describes CS224N via Stanford Online as high cost and limited enrollment for Stanford credit. The free playlist, slides, and assignments linked from that page are the materials this ladder uses. A paid Hub plan, if you want a Gradio or Docker Space beyond the free ZeroGPU exception documented in the [Spaces overview](https://huggingface.co/docs/hub/spaces-overview), is likewise optional. The local Docker checkpoint does not need it.
 
