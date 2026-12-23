@@ -358,3 +358,7 @@ Only sources checked while writing this roadmap (November 2026) are listed. If a
 
 - I attempted to open public CS229 lecture-note directories on `cs229.stanford.edu` and received a 403 from this environment; do not assume current CS229 PDFs are openly downloadable.
 - I did not include resource URLs I could not open and check. If you want a specific syllabus, assignment, or video playlist that is not linked here, get it from the official course page above.
+
+## Project status
+
+See the [workflow and Kanban snapshot](docs/project-board.md) for work available on main, in review, and suggested next.
